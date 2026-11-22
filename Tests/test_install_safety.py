@@ -9,6 +9,8 @@ fixtures. stdlib only.
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -77,6 +79,23 @@ class PathSafetyTests(unittest.TestCase):
         except (OSError, NotImplementedError) as exc:
             self.skipTest(f"symlinks unavailable: {exc}")
         self.assertIsNotNone(skills._dest_verdict(dest, dest_file, self.root))
+
+    def test_junction_parent_rejected(self) -> None:
+        if os.name != "nt":
+            self.skipTest("junctions are Windows-only")
+        real = self.base / "elsewhere"
+        real.mkdir()
+        (real / "SKILL.md").write_text("---\nname: x\n---\n", encoding="utf-8")
+        junction = self.root / "linked"
+        result = subprocess.run(
+            ["cmd", "/c", "mklink", "/J", str(junction), str(real)],
+            capture_output=True, text=True,
+        )
+        if result.returncode != 0:
+            self.skipTest(f"junction creation unavailable: {result.stderr.strip()}")
+        candidate = junction / "SKILL.md"
+        self.assertIsNotNone(skills._source_verdict(candidate, self.root, self.root))
+        self.assertTrue(skills._is_link_or_junction(junction))
 
     def test_clean_destination_accepted(self) -> None:
         dest = self.root / "skill"
