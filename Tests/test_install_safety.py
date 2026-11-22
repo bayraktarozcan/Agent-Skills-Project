@@ -97,6 +97,29 @@ class PathSafetyTests(unittest.TestCase):
         self.assertIsNotNone(skills._source_verdict(candidate, self.root, self.root))
         self.assertTrue(skills._is_link_or_junction(junction))
 
+    def test_quarantine_chain_link_rejected(self) -> None:
+        qdir = self.root / "_quarantine_temel_2026-01-01"
+        saved = skills._is_link_or_junction
+        skills._is_link_or_junction = lambda path: path == qdir
+        try:
+            self.assertIsNotNone(
+                skills._quarantine_verdict(qdir, self.root, qdir / "demo")
+            )
+        finally:
+            skills._is_link_or_junction = saved
+
+    def test_quarantine_entry_link_rejected(self) -> None:
+        qdir = self.root / "quarantine"
+        qdir.mkdir()
+        dst = qdir / "demo"
+        victim = self.base / "victim.txt"
+        victim.write_text("do not overwrite", encoding="utf-8")
+        try:
+            dst.symlink_to(victim)
+        except (OSError, NotImplementedError) as exc:
+            self.skipTest(f"symlinks unavailable: {exc}")
+        self.assertIsNotNone(skills._quarantine_verdict(qdir, self.root, dst))
+
     def test_clean_destination_accepted(self) -> None:
         dest = self.root / "skill"
         self.assertIsNone(skills._dest_verdict(dest, dest / "SKILL.md", self.root))
