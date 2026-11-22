@@ -1486,7 +1486,8 @@ def install(
 # ─────────────────────────────── TREE ───────────────────────────────
 
 def save_tree(lang: str) -> str | None:
-    if not AGENTS_DIR.is_dir():
+    if not AGENTS_DIR.is_dir() or _is_link_or_junction(AGENTS_DIR):
+        logging.warning("[SECURITY] skills root is a link; directory tree skipped")
         return None
     TREE_DIR.mkdir(parents=True, exist_ok=True)
     tree_file = TREE_DIR / f"skills-tree_{datetime.datetime.now():%Y-%m-%d_%H-%M-%S}.txt"
@@ -1497,9 +1498,11 @@ def save_tree(lang: str) -> str | None:
         for i, entry in enumerate(entries):
             is_last = i == len(entries) - 1
             connector = "└── " if is_last else "├── "
-            suffix = "/" if entry.is_dir() else ""
+            linked = _is_link_or_junction(entry)
+            real_dir = entry.is_dir() and not linked
+            suffix = _('tree_link', lang) if linked else ("/" if real_dir else "")
             tree_lines.append(f"{prefix}{connector}{entry.name}{suffix}")
-            if entry.is_dir():
+            if real_dir:
                 extension = "    " if is_last else "│   "
                 _walk(entry, prefix + extension)
 
