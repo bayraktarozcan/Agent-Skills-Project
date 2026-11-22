@@ -1136,7 +1136,7 @@ def _dry_run_list(target: str, lang: str) -> None:
         return
     cat_map: dict[str, list[str]] = {}
     skill_est = 0
-    for cat_id, cat_name, cat_color, repo, subpath in rows:
+    for cat_id, cat_name, _cat_color, repo, subpath in rows:
         cat_map.setdefault(f"{cat_id} — {cat_name}", []).append(repo + (f" ({_('subpath', lang)}: {subpath})" if subpath else ""))
         skill_est += 17
     print(c(f"\n  [{_('dry_run', lang).upper()}]", "white"))
@@ -1333,7 +1333,6 @@ OLED_TEXT_MUTED = "#6e7681"
 OLED_ACCENT = "#d29922"
 OLED_ACCENT_DIM = "#bb8009"
 OLED_SUCCESS = "#3fb950"
-OLED_SUCCESS_DIM = "#2ea043"
 OLED_WARN = "#d29922"
 OLED_ERROR = "#f85149"
 OLED_SELECT = "#264f78"
