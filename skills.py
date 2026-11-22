@@ -1366,8 +1366,8 @@ def inspect_target(target: str, lang: str) -> None:
                         f"{_('inspect_unsafe', lang).format(reason=verdict)}", "red"))
                     continue
                 raw = mdfile.read_bytes()
-                name = _frontmatter_name(raw[:2000].decode("utf-8", "replace")) or mdfile.parent.name
-                print(f"    {_('inspect_skill', lang)}: {valid_name(name)}")
+                name = _frontmatter_name(raw.decode("utf-8", "replace")) or mdfile.parent.name
+                print(f"    {_('inspect_skill', lang)}: {name}")
                 print(f"      {_('inspect_digest', lang)}: {hashlib.sha256(raw).hexdigest()}")
                 print(f"      {_('inspect_size', lang)}: {len(raw)} — {_('inspect_ok', lang)}")
                 found += 1
