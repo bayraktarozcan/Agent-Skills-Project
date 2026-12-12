@@ -1,0 +1,12 @@
+#!/bin/sh
+# Tracked pre-commit secret scan. Install with: python Scripts/install_hooks.py
+# Fail-closed: a missing gitleaks binary blocks the commit instead of
+# silently skipping the scan.
+set -eu
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks not found on PATH; refusing to commit" >&2
+  exit 1
+fi
+
+exec gitleaks git --staged --redact=100 --exit-code 1 .

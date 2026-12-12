@@ -165,7 +165,7 @@ def check(root: Path = ROOT) -> list[str]:
                   ".gitattributes", ".editorconfig", ".gitlab-ci.yml", ".gitmessage",
                   "RELEASE-NOTE-TEMPLATE.md", "LOW-GLOW-DESIGN-CORE.md",
                   "SKILL-SPECIALIZATION.json", "SKILL-INVENTORY.json", "skills.py"}
-    exempt_dirs = {".github", "docs", "Logs", "Skills", "__pycache__", "Scratch"}
+    exempt_dirs = {".github", ".githooks", "docs", "Logs", "Skills", "__pycache__", "Scratch"}
     naming_bad: list[str] = []
     for name in files:
         if name.startswith(".github/") or name.startswith("__pycache__/"):

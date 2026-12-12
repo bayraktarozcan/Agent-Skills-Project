@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Install the tracked pre-push gate without clobbering an existing hook.
+"""Install the tracked hooks without clobbering existing hooks.
 
-The hook is copied into the active hooks directory reported by Git. When a
-hook already exists it is backed up with a timestamp before replacement, so
-the change is reversible. stdlib only.
+Each hook is copied into the directory Git resolves outside any global
+hooksPath wrapper (the local .git/hooks), so a wrapper such as ggshield's
+keeps chaining: it runs the local hook first, then its own scan. When a
+hook already exists it is backed up with a timestamp (.bak) before
+replacement, so the change is reversible. stdlib only.
 
 Usage:
     python Scripts/install_hooks.py
@@ -17,7 +19,10 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "Scripts" / "pre-push"
+HOOKS = (
+    ("pre-push", ROOT / "Scripts" / "pre-push"),
+    ("pre-commit", ROOT / ".githooks" / "pre-commit"),
+)
 
 
 def hooks_directory() -> Path:
@@ -42,23 +47,28 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--uninstall", action="store_true")
     args = parser.parse_args()
-    target = hooks_directory() / "pre-push"
-    target.parent.mkdir(parents=True, exist_ok=True)
+    hooks_dir = hooks_directory()
+    hooks_dir.mkdir(parents=True, exist_ok=True)
     if args.uninstall:
-        if target.exists():
-            target.unlink()
-            print(f"removed {target}")
+        for name, _source in HOOKS:
+            target = hooks_dir / name
+            if target.exists():
+                target.unlink()
+                print(f"removed {target}")
         return
-    if not SOURCE.is_file():
-        raise SystemExit(f"missing tracked hook: {SOURCE}")
-    if target.exists():
-        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        backup = target.with_name(f"{target.name}.{stamp}.bak")
-        shutil.copyfile(target, backup)
-        print(f"backed up existing hook to {backup}")
-    shutil.copyfile(SOURCE, target)
-    target.chmod(0o755)
-    print(f"installed {target}")
+    for _name, source in HOOKS:
+        if not source.is_file():
+            raise SystemExit(f"missing tracked hook: {source}")
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    for name, source in HOOKS:
+        target = hooks_dir / name
+        if target.exists():
+            backup = target.with_name(f"{target.name}.{stamp}.bak")
+            shutil.copyfile(target, backup)
+            print(f"backed up existing hook to {backup}")
+        shutil.copyfile(source, target)
+        target.chmod(0o755)
+        print(f"installed {target}")
 
 
 if __name__ == "__main__":

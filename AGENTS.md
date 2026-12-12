@@ -509,7 +509,7 @@ Project facts for AgentSynapse. Each entry points at its owning universal rule i
 | `CHANGELOG.md` | Canonical changelog, Keep a Changelog (see Releases) |
 | `docs/` | Landing page sources (GitHub Pages legacy `/docs` source plus GitLab Pages; see Naming exemptions) |
 | `Wiki/` | Wiki chapters; source of truth, synced outward to both wikis by `Scripts/Sync-Wiki.ps1`, automated by `.github/workflows/Sync-Wiki.yml` on `Wiki/` changes (derived projections, never edited at the surface) |
-| `Scripts/` | Tooling: `check_encoding.py` (encoding gate), `check_install_safety.py` (named runner for the installer unit tests), `check_install_integration.py` (network integration check: real clone, pin SHA and skill inventory), `check_version_parity.py` (version-parity gate), `check_action_refs.py` (action-ref, pin and expression-boundary guard), `check_repo_conventions.py` (final-newline, hidden-layer-name and heading-case guard), `check_line_endings.py` (EOL declaration and worktree guard), `check_gate_parity.py` (local-gate/CI parity guard), `check_release_hygiene.py` (published-release audit), `python_floor.py` (EOL-driven CI floor resolver and parity guard), `verify_mirror.py` (mirror verifier), `release_title.py` (changelog-derived canonical title), `build_release_notes.py` (template-backed release-note builder), `install_hooks.py` + `pre-push` (opt-in local gate), `update_pin_refs.py` (weekly source-pin resolver), `Sync-Wiki.ps1` |
+| `Scripts/` | Tooling: `check_encoding.py` (encoding gate), `check_install_safety.py` (named runner for the installer unit tests), `check_install_integration.py` (network integration check: real clone, pin SHA and skill inventory), `check_version_parity.py` (version-parity gate), `check_action_refs.py` (action-ref, pin and expression-boundary guard), `check_repo_conventions.py` (final-newline, hidden-layer-name and heading-case guard), `check_line_endings.py` (EOL declaration and worktree guard), `check_gate_parity.py` (local-gate/CI parity guard), `check_release_hygiene.py` (published-release audit), `python_floor.py` (EOL-driven CI floor resolver and parity guard), `verify_mirror.py` (mirror verifier), `release_title.py` (changelog-derived canonical title), `build_release_notes.py` (template-backed release-note builder), `install_hooks.py` + `pre-push` + `.githooks/pre-commit` (opt-in local gates), `update_pin_refs.py` (weekly source-pin resolver), `Sync-Wiki.ps1` |
 | `Tests/` | Stdlib `unittest` suite for installer path safety, frontmatter rewrites, provenance drift, target dedup and clone retry; samples are built at run time |
 | `.github/` | GitHub config: `dependabot.yml` (weekly), `ISSUE_TEMPLATE/`, `PULL_REQUEST_TEMPLATE.md`, `workflows/` |
 | `.gitlab-ci.yml` | GitLab pipeline, default-branch only (see CI) |
@@ -530,7 +530,7 @@ Project facts for AgentSynapse. Each entry points at its owning universal rule i
 - Test: `py -3 Scripts/check_install_safety.py` runs the stdlib `unittest` suite under `Tests/`; `--selftest` plants a failure to prove the runner can fail; `--check --profile temel|tam` still reports profile coverage.
 - Lint/format: none configured; `Scripts/check_encoding.py` is an encoding gate, not a linter.
 - Commits: English Conventional Commits; template `.gitmessage` (see universal Commit message format for types and scopes).
-- Optional local enforcement: `python Scripts/install_hooks.py` copies the tracked `Scripts/pre-push` gate into Git's active hooks directory, backing up any existing hook first; `python Scripts/install_hooks.py --uninstall` removes it. It is opt-in because it writes outside the tracked tree.
+- Optional local enforcement: `python Scripts/install_hooks.py` copies the tracked `Scripts/pre-push` gate and the `.githooks/pre-commit` secret scan (fail-closed `gitleaks git --staged --redact=100`) into the local hooks directory, backing up any existing hook first; `python Scripts/install_hooks.py --uninstall` removes both. It is opt-in because it writes outside the tracked tree. With a global `core.hooksPath` wrapper active (for example ggshield's), the wrapper chains to these local hooks first and then runs its own scan, so the chain is preserved.
 - Single local gate command (runs what CI runs, see universal Local gate; `Scripts/check_gate_parity.py` verifies parity from this block and the workflow files, with declared CI-only and local-only exceptions):
 
 ```text
@@ -546,6 +546,7 @@ py -m py_compile skills.py && py skills.py --version && py skills.py --list && p
   - `.github/` including `ISSUE_TEMPLATE/` and `workflows/` (platform casing): platform lookup — GitHub reads these directories.
   - `.github/dependabot.yml`, `.github/FUNDING.yml`, `.github/PULL_REQUEST_TEMPLATE.md` (platform spellings): data contract — GitHub's documented fixed names; renaming breaks the integration.
   - `.gitignore`, `.gitattributes`, `.editorconfig`, `.gitlab-ci.yml`, `.gitmessage` (lowercase dotfiles): tool lookup — each tool reads its fixed name.
+  - `.githooks/` (lowercase dot-directory): tool-fixed name — the conventional directory for tracked hook sources; the installer copies `pre-commit` from it into the local hooks directory, and Git hook tooling resolves this exact name.
   - `docs/index.html` (lowercase): data contract — the universal standard itself names `index.html` as the lookup form, and the `pages` jobs serve it.
   - `Skills/<name>/` (lowercase hyphenated leaf): the Agent Skills spec mandates lowercase names; the leaf must equal the frontmatter `name`, so renaming is impossible.
   - `Skills/<name>/{references,scripts,evals}/` (lowercase): Agent Skills spec layout — the specification itself shows these exact directory names.
@@ -754,4 +755,4 @@ Runtimes use the current LTS line (Node.js LTS, .NET LTS); build output goes thr
 
 **Guiding rule:** "It looks special" does not mean "It is a standard special file." The meaning of any file is determined by the software that reads and interprets it.
 
-<!-- mirror-sync: sync-sha=8a990d67fe66f04667988e1ec7d2a22517ff4faa -->
+<!-- mirror-sync: sync-sha=f906c4c3d02bf4705aa1ba5ed1944bea15cac6dc -->
