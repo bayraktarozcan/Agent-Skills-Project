@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-23T01:24:02+00:00",
+  "generated": "2026-12-12T23:29:08+00:00",
   "repos": {
     "GitGuardian/agent-skills": {
       "commit": "091592875d871a8209b01afb5301d01f2186b4b3",
@@ -13,9 +13,12 @@
       ]
     },
     "NVIDIA/skills": {
-      "commit": "f41ce9991ce9b45b19cf4b4fda1d1a066b45dd14",
+      "commit": "77df7e6e2c3d0183984e589eec71739a415a0f66",
       "skills": [
         "accelerated-computing-cudf",
+        "accelerated-computing-cugraph",
+        "aisim-deployment-search",
+        "aisim-gpu-selection-and-sizing",
         "ambient-healthcare-agent-with-nemotron-voice-agent",
         "amc-run-rtsp-calibration",
         "amc-run-sample-calibration",
@@ -23,6 +26,7 @@
         "amc-setup-calibration-stack",
         "bench-perf-oss",
         "boltz2-nim",
+        "cccl",
         "cdf-anomalygen",
         "cdf-augmentation",
         "cdf-auto-labeling",
@@ -51,6 +55,9 @@
         "complexa-sweep",
         "complexa-target",
         "compute-sanitizer-diagnose-cuda-bugs",
+        "convert-hf-to-te",
+        "cuda-python",
+        "cudaq-algorithms",
         "cudaq-guide",
         "cudaq-importing",
         "cudf-query-engine-builder",
@@ -60,14 +67,23 @@
         "cuequivariance-jax",
         "cuequivariance-torch",
         "cuml",
-        "cuopt-developer",
-        "cuopt-install",
+        "cuopt",
+        "cuopt-mip-algorithm-discovery",
         "cuopt-multi-objective-exploration",
-        "cuopt-numerical-optimization-api",
-        "cuopt-numerical-optimization-formulation",
-        "cuopt-routing-api-python",
-        "cuopt-server-api-python",
+        "cuphoton-align-fits",
+        "cuphoton-discover",
+        "cuphoton-measure-signal-delay",
+        "cuphoton-propagate-uncertainty",
+        "cuphoton-read-fits",
+        "cuphoton-run-transient-chain",
+        "cupotential-benchmark",
+        "cupotential-custom-potentials",
+        "cupotential-install",
+        "cupotential-openmm",
+        "cupotential-validate",
+        "cute-dsl-deprecation-migration",
         "dali-dynamic-mode",
+        "daqiri-onboarding",
         "data-designer",
         "deepstream-dev",
         "deepstream-generate-pipeline",
@@ -138,8 +154,12 @@
         "doca-verbs",
         "doca-version",
         "drug-discovery-pipeline",
+        "dynamo-agent-harness",
+        "dynamo-deploy-recipe",
+        "dynamo-find-serving-recipe",
+        "dynamo-frontend-benchmark",
         "dynamo-interconnect-check",
-        "dynamo-recipe-runner",
+        "dynamo-profile-with-nsight-operator",
         "dynamo-router-starter",
         "dynamo-troubleshoot",
         "earth2studio-create-datasource",
@@ -149,6 +169,11 @@
         "earth2studio-deterministic-forecast",
         "earth2studio-discover",
         "earth2studio-install",
+        "edge-llm-benchmark-accuracy",
+        "edge-llm-benchmark-performance",
+        "edge-llm-convert-model",
+        "edge-llm-install",
+        "edge-llm-serve",
         "ethos-explore",
         "ethos-orchestrate",
         "ethos-write",
@@ -266,15 +291,23 @@
         "mcore-testing",
         "medtech-model-evidence-export",
         "model-onboard",
+        "modelopt-day0-release",
+        "modelopt-quant-recipe-search",
         "molmim-nim",
         "msa-search-nim",
         "msa-structure-prediction-pipeline",
+        "nccl-build",
+        "nccl-docs",
+        "nccl-tutorial",
         "nemo-automodel-distributed-training",
         "nemo-automodel-launcher-config",
         "nemo-automodel-model-onboarding",
         "nemo-automodel-recipe-development",
         "nemo-fabric-build-adapter",
         "nemo-fabric-integrate",
+        "nemo-gym-analyzing-results",
+        "nemo-gym-reward-profiling",
+        "nemo-gym-run-and-babysit-eval",
         "nemo-mbridge-mlm-bridge-training",
         "nemo-mbridge-multi-node-slurm",
         "nemo-mbridge-perf-activation-recompute",
@@ -320,19 +353,30 @@
         "nemotron-voice-agent-builder",
         "newton-performance",
         "newton-usage",
+        "nim-benchmark",
+        "nim-deploy",
+        "nim-select",
+        "nim-smoke-check",
+        "nim-tune",
         "nixl-docs",
+        "nixl-install",
         "nsight-port-cpu-to-gpu",
         "nv-generate-ct-rflow",
         "nv-generate-mr",
         "nv-generate-mr-brain",
         "nv-generate-mr-brain-finetune",
         "nv-generate-vae-finetune",
+        "nv-monai-autoresearch",
         "nv-reason-ct",
         "nv-reason-cxr",
+        "nv-reason-pathwsi",
         "nv-segment-ct",
         "nv-segment-ct-finetune",
         "nv-segment-ctmr",
         "nvalchemi-toolkit",
+        "nvat-corim-attestation",
+        "nvat-install-and-guide",
+        "nvat-troubleshooting",
         "nvflare-autofl",
         "nvflare-autofl-report",
         "nvflare-convert-huggingface",
@@ -364,7 +408,8 @@
         "omniverse-usd-performance-tuning",
         "openfold2-nim",
         "openfold3-nim",
-        "paidf-cosmos-predict",
+        "ovannotators-dataset-capture",
+        "ovannotators-dataset-quickstart",
         "parabricks",
         "physical-ai-defect-image-generation",
         "physical-ai-infrastructure-setup-and-resilient-scaling",
@@ -395,7 +440,12 @@
         "runai-get-cluster-health-summary",
         "runai-get-utilization-overview",
         "runai-get-workload-health-summary",
+        "sdm-tabular-prediction",
+        "sionna-bench-paper2sionna",
+        "sionna-install",
+        "sionna-rt-install",
         "skill-card-generator",
+        "skillevaluator",
         "tao-analyze-changenet-rca",
         "tao-analyze-detection-kpi",
         "tao-analyze-gaps-od-map",
@@ -413,6 +463,7 @@
         "tao-finetune-kumo-forecast",
         "tao-finetune-video-clip",
         "tao-generate-anomalies",
+        "tao-generate-cosmos-predict-videos",
         "tao-generate-image-embeddings",
         "tao-generate-image-grounding",
         "tao-generate-od-defects",
@@ -486,6 +537,9 @@
         "tilegym-monkey-patch-kernels-to-transformers",
         "triton-onnx-model-repository",
         "triton-pytorch-model-repository",
+        "trtllm-serve-config-guide",
+        "ue-profile-gpu",
+        "ue-run",
         "using-ovnewton",
         "vss-ask-video",
         "vss-build-vision-ai",
@@ -500,7 +554,7 @@
       ]
     },
     "NousResearch/hermes-agent": {
-      "commit": "0f602c5f6f18615632535251d62a2db74ce93b69",
+      "commit": "bebda65f463ba881ae09d5a7445a2ef803ad9cc9",
       "skills": [
         "1password",
         "3-statement-model",
@@ -573,7 +627,6 @@
         "github",
         "gitnexus-explorer",
         "godmode",
-        "google-meet",
         "google-workspace",
         "grill-me",
         "grok",
@@ -691,7 +744,7 @@
       ]
     },
     "WordPress/agent-skills": {
-      "commit": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
+      "commit": "2410a9f553542c213f1605db8e02e70acae8e43a",
       "skills": [
         "blueprint",
         "wordpress-router",
@@ -716,7 +769,7 @@
       ]
     },
     "addyosmani/agent-skills": {
-      "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "skills": [
         "accessibility-engineering",
         "api-and-interface-design",
@@ -1090,19 +1143,21 @@
       ]
     },
     "agno-agi/agno": {
-      "commit": "e59ca576219e589136e53b6cff8d6677899cf95f",
+      "commit": "e699dd45f12f5f54b4570b9571e353c45611db53",
       "skills": [
         "code-review",
         "git-workflow",
         "haiku",
         "intake",
+        "propose-task",
         "refresh",
+        "scan-sources",
         "summary",
         "system-info"
       ]
     },
     "anthropics/skills": {
-      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "skills": [
         "academy-guide",
         "algorithmic-art",
@@ -1251,7 +1306,7 @@
       ]
     },
     "browser-use/browser-use": {
-      "commit": "753d629d76eb2b670f4cf467f3355bbe750f6845",
+      "commit": "b9e14693e63f32154d30ba1959d7f83ac35800ab",
       "skills": [
         "browser-use",
         "cloud",
@@ -1262,7 +1317,7 @@
       ]
     },
     "bytedance/deer-flow": {
-      "commit": "0ee78e1ea613d8f031b90fd29c8fbf4e8cddbe98",
+      "commit": "0a985246fed8c4e21f1d1b8fddf6124183b42b89",
       "skills": [
         "academic-paper-review",
         "blocked-example",
@@ -1296,7 +1351,7 @@
       ]
     },
     "coreyhaines31/marketingskills": {
-      "commit": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
       "skills": [
         "ab-testing",
         "ad-creative",
@@ -1394,7 +1449,7 @@
       ]
     },
     "emilkowalski/skills": {
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "skills": [
         "animate",
         "animate-expo",
@@ -1407,8 +1462,10 @@
         "choreograph",
         "emil-design-eng",
         "find-animation-opportunities",
+        "fix-layout-shift",
         "gestures",
         "improve-animations",
+        "interrupt-ui",
         "learn-taste",
         "mobile-native",
         "pick-ui-library",
@@ -1419,7 +1476,7 @@
       ]
     },
     "expo/skills": {
-      "commit": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+      "commit": "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f",
       "skills": [
         "eas-app-stores",
         "eas-hosting",
@@ -1436,20 +1493,20 @@
         "expo-dev-client",
         "expo-dom",
         "expo-examples",
+        "expo-mascot",
         "expo-migrate-module",
         "expo-module",
         "expo-native-ui",
         "expo-overview",
         "expo-project-structure",
         "expo-router",
-        "expo-skill-eval",
         "expo-ui",
         "expo-upgrade",
         "expo-web-to-native"
       ]
     },
     "firebase/agent-skills": {
-      "commit": "99954a30898bb5ddc8152ee10e124dc3b4106bf7",
+      "commit": "2b37ae267308d9d608b61ee04de775442c6e6560",
       "skills": [
         "extension-to-functions-codebase",
         "firebase-ai-logic-basics",
@@ -1463,12 +1520,13 @@
         "firebase-hosting-basics",
         "firebase-remote-config-basics",
         "firebase-security-rules-auditor",
+        "firebase-ssr",
         "firestore-rules-creation",
         "xcode-project-setup"
       ]
     },
     "firecrawl/cli": {
-      "commit": "a9ce64e4d114fd203d8402ca000339d66e902cde",
+      "commit": "1566b63fd27183cff8640923a61b271067f21a65",
       "skills": [
         "firecrawl",
         "firecrawl-agent",
@@ -1486,7 +1544,7 @@
       ]
     },
     "genkit-ai/skills": {
-      "commit": "d12c988b141a0a50ab2d895733204a37b5192793",
+      "commit": "20ca3bed21efff2a757848e9ac018e448935faa2",
       "skills": [
         "developing-genkit-dart",
         "developing-genkit-go",
@@ -1495,10 +1553,9 @@
       ]
     },
     "get-convex/agent-skills": {
-      "commit": "603f4920e15334e26614dcdca44816a4007ee255",
+      "commit": "13849038a4d674250dceac448da2ae1a846d4d28",
       "skills": [
         "convex",
-        "convex-add",
         "convex-advisor",
         "convex-agent",
         "convex-auth",
@@ -1516,14 +1573,12 @@
         "convex-env",
         "convex-expert",
         "convex-explain-app",
-        "convex-improve-convex-plugin",
         "convex-insights",
         "convex-launch-readiness",
         "convex-migrate",
         "convex-migrate-rehearse",
         "convex-monitor",
         "convex-optimize",
-        "convex-quickstart",
         "convex-reviewer",
         "convex-seed",
         "convex-self-heal",
@@ -1534,7 +1589,7 @@
       ]
     },
     "getsentry/skills": {
-      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "commit": "c6bfe453920f579a497019f3b03e8adbf182c32d",
       "skills": [
         "agents-md",
         "blog-writing-guide",
@@ -1558,6 +1613,7 @@
         "pr-writer",
         "presentation-creator",
         "prompt-optimizer",
+        "review-loop",
         "secret-serialization",
         "security-model",
         "security-review",
@@ -1570,7 +1626,7 @@
       ]
     },
     "google-labs-code/stitch-skills": {
-      "commit": "62fdcd679747aca0792e5dd6591b10ddfad56825",
+      "commit": "953d8f86cb1d19517afc93350e376b56778ee73e",
       "skills": [
         "design-md",
         "enhance-prompt",
@@ -1591,7 +1647,7 @@
       ]
     },
     "heygen-com/hyperframes": {
-      "commit": "4f1e429fb15e614e08b43ee8dfc95d7295b9ee16",
+      "commit": "5123a9b20d4341f1b8834804eab08a12df1fd2ac",
       "skills": [
         "canopy-part-title",
         "captions-overlay",
@@ -1633,7 +1689,7 @@
       ]
     },
     "inference-sh/skills": {
-      "commit": "13ccb5ea05deaa3ff9c8ba5c78d1e37756cc14b5",
+      "commit": "ca81c95c6d8ec8cf99ba5114a38b89090bcf75f9",
       "skills": [
         "academic-research",
         "affirmations",
@@ -1662,6 +1718,7 @@
         "character-design-sheet",
         "chat-ui",
         "claude",
+        "cloud-sandbox",
         "competitor-teardown",
         "content-repurposing",
         "customer-persona",
@@ -1762,7 +1819,7 @@
       ]
     },
     "juliusbrussee/caveman": {
-      "commit": "70f4f34e834893ea9af9f4fc6022266bd56d18b1",
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
       "skills": [
         "cavecrew",
         "caveman",
@@ -1789,7 +1846,7 @@
       ]
     },
     "kepano/obsidian-skills": {
-      "commit": "b110b2f8e9eb1f287892f937050dfd40af862cbb",
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
       "skills": [
         "defuddle",
         "json-canvas",
@@ -1801,13 +1858,13 @@
       ]
     },
     "leonxlnx/taste-skill": {
-      "commit": "6c0b5c78f5d31776e2210305abaa210cdc0030bf",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
       "skills": [
         "design-taste-frontend"
       ]
     },
     "mattpocock/skills": {
-      "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
       "skills": [
         "ask-matt",
         "chief-of-staff",
@@ -1826,6 +1883,7 @@
         "improve-codebase-architecture",
         "loop-me",
         "migrate-to-shoehorn",
+        "perfect-docs",
         "pr",
         "prototype",
         "research",
@@ -1851,7 +1909,7 @@
       ]
     },
     "metabase/metabase": {
-      "commit": "2970de23bd7a3ee817f8ca79304c239aab6060b3",
+      "commit": "94ab3cde66ad79d3b88c544d2b00b8b0dc77ed8b",
       "skills": [
         "add-malli-schemas",
         "add-tracing",
@@ -1860,16 +1918,16 @@
         "app-db-migrations",
         "backend-model-rules",
         "backend-module-conventions",
+        "backend-worktree-rules",
         "clojure-eval",
         "clojure-review",
         "clojure-write",
-        "docs-review",
-        "docs-write",
+        "docs-diagram",
         "e2e-test",
         "e2e-test-create",
         "e2e-test-review",
-        "emotion-migrate",
         "fe-modularization",
+        "metabase-docs",
         "metabase-ui-component-from-figma",
         "mutation-testing",
         "name-module-cycle",
@@ -1893,7 +1951,7 @@
       ]
     },
     "neondatabase/agent-skills": {
-      "commit": "d3601d9e1f9398b96a1ee25047bafba5f04199eb",
+      "commit": "974866428f5ac6b479f35e6e8f876a067ae991b9",
       "skills": [
         "neon",
         "neon-ai-gateway",
@@ -1902,11 +1960,12 @@
         "neon-object-storage",
         "neon-postgres",
         "neon-realtime",
+        "postgres-best-practices",
         "score-eval"
       ]
     },
     "obra/superpowers": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "skills": [
         "brainstorming",
         "diagnosing-superpowers",
@@ -1926,7 +1985,7 @@
       ]
     },
     "openclaw/openclaw": {
-      "commit": "6088907a1d9b4d25879a8d562e62836b52848051",
+      "commit": "e42e5fa60e6bf2c6ee96dffe2b11731d55568101",
       "skills": [
         "1password",
         "acp-router",
@@ -1953,7 +2012,6 @@
         "configure-channel",
         "control-ui",
         "control-ui-e2e",
-        "crabbox",
         "crabbox-apps",
         "create-blobster",
         "create-template",
@@ -2011,7 +2069,6 @@
         "openclaw-ci-limits",
         "openclaw-debugging",
         "openclaw-docker-e2e-authoring",
-        "openclaw-ghsa-maintainer",
         "openclaw-live-updater",
         "openclaw-parallels-smoke",
         "openclaw-performance",
@@ -2020,11 +2077,11 @@
         "openclaw-refactor-docs",
         "openclaw-release-validation",
         "openclaw-repair-sweep",
-        "openclaw-secret-scanning-maintainer",
         "openclaw-test-heap-leaks",
         "openclaw-test-performance",
         "openclaw-testing",
         "openclaw-update",
+        "openclaw-writing",
         "openhue",
         "oracle",
         "ordercli",
@@ -2055,13 +2112,11 @@
         "summarize",
         "tag-duplicate-prs-issues",
         "tavily",
-        "technical-documentation",
         "telegram-e2e-userbot",
         "test-audit",
         "things-mac",
         "tmux",
         "trello",
-        "update-team-server",
         "verify-release",
         "visualize",
         "voice-call",
@@ -2072,7 +2127,7 @@
       ]
     },
     "pbakaus/impeccable": {
-      "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+      "commit": "d5d8b7526ed8818e8715ae446ed60dc3d949c900",
       "skills": [
         "audit",
         "impeccable"
@@ -2118,7 +2173,7 @@
       ]
     },
     "ruvnet/ruflo": {
-      "commit": "fcdb85c26ae424ced7bff2173248174ddc79bf17",
+      "commit": "c509778f9c44eae601d848232682de4aa850a4b1",
       "skills": [
         "add-model-descriptions",
         "adr-create",
@@ -2446,27 +2501,38 @@
       ]
     },
     "shadcn-ui/ui": {
-      "commit": "bfa64ff4d1cb7317d2403ecb176df6826d4caffc",
+      "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
       "skills": [
         "migrate-radix-to-base",
         "shadcn"
       ]
     },
     "sleekdotdesign/agent-skills": {
-      "commit": "fb90438ab2263b7a87cdce1ca7747d371fccb438",
+      "commit": "fd46bd2eaf28707c339eda1f6b832a12b2b63e5a",
       "skills": [
         "sleek-design-mobile-apps"
       ]
     },
     "squirrelscan/skills": {
-      "commit": "d1b7e4f5d37cb1c88b35727568627b2892a264b7",
+      "commit": "621d6458bfe83d08d3ddedd08f6d0bdf7eb8b351",
       "skills": [
+        "accessibility-audit",
+        "agent-experience-audit",
         "audit-website",
-        "squirrelscan"
+        "broken-link-checker",
+        "launch-checklist",
+        "performance-audit",
+        "security-audit",
+        "security-headers",
+        "seo-audit",
+        "squirrelscan",
+        "structured-data-audit",
+        "supabase-security-audit",
+        "website-ci-gate"
       ]
     },
     "stripe/ai": {
-      "commit": "1bb486909cc36ce608181c2af62c4716ba9cd7c7",
+      "commit": "ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0",
       "skills": [
         "connect-recommend",
         "connect-required-verification-information",
@@ -2489,7 +2555,7 @@
       ]
     },
     "vercel-labs/agent-skills": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "skills": [
         "deploy-to-vercel",
         "vercel-cli-with-tokens",
@@ -2503,7 +2569,7 @@
       ]
     },
     "wshobson/agents": {
-      "commit": "51b9ae3ac68d9c236549a9b57f5dca7e6c0c168c",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
       "skills": [
         "accessibility-compliance",
         "ai-debt-detector",
@@ -2651,6 +2717,7 @@
         "service-mesh-observability",
         "session-guard",
         "shellcheck-configuration",
+        "shot-sheet-qc",
         "signed-audit-trails-recipe",
         "similarity-search-patterns",
         "slo-implementation",
