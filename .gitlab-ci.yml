@@ -60,8 +60,14 @@ secret-scan:
   variables:
     GIT_DEPTH: "0"
   script:
-    - gitleaks git --redact=100 --exit-code 1 .
+    - gitleaks git --redact=100 --exit-code 1 --report-format json --report-path gl-secret-scan-report.json .
+  artifacts:
+    when: always
+    paths:
+      - gl-secret-scan-report.json
+    expire_in: 7 days
   rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 link-check:
