@@ -1,6 +1,6 @@
 # AgentSynapse — Dependabot Auto-Merge
-# Auto-approves and merges Dependabot PRs once required status checks pass.
-# Owner: @bayraktarozcan (sole maintainer, see CODEOWNERS).
+# Approves and merges Dependabot PRs once every required status check passes.
+# Owner: @bayraktarozcan (sole code owner, see CODEOWNERS).
 #
 # Rules (from AGENTS.md "Auto-approve"):
 #   - Only trusted usernames may be auto-approved.
@@ -8,19 +8,26 @@
 #   - Logged.
 #   - Minimal permissions: contents: write, pull-requests: write.
 #
-# This workflow is the gate that the AGENTS.md checklist item
-# ".github/workflows/ auto-approve workflow added?" refers to.
+# Why pull_request_target: a workflow triggered by Dependabot on `pull_request`
+# runs with a read-only token and cannot read Actions secrets, so it can neither
+# approve as the code owner nor arm auto-merge. `pull_request_target` runs the
+# base branch's copy of this file with the repository secrets available and
+# never checks out the pull request's head, so no untrusted code is executed.
+#
+# The approval is made with the owner token, not GITHUB_TOKEN: the ruleset
+# requires a code-owner review, and a github-actions[bot] approval does not
+# satisfy it. With a genuine owner approval the merge needs no bypass.
 
 name: Dependabot Auto-Merge
 
-concurrency:
-  group: dependabot-auto-merge
-  cancel-in-progress: false
-
 on:
-  pull_request:
+  pull_request_target:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -47,50 +54,56 @@ jobs:
           echo "Head: $HEAD_REF → $BASE_REF"
           echo "Mergeable: $MERGEABLE"
 
-      - name: Wait for status checks
-        timeout-minutes: 10
+      # Base branch only: the pull request head is never checked out.
+      - uses: actions/checkout@main
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@main
+        with:
+          python-version: "3.x"
+
+      - name: Refuse a diff outside the workflow files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          REPORT=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json files \
+            --jq '[(.files | length),
+                   ([.files[].path | select(startswith(".github/workflows/") | not)] | join(","))] | @tsv')
+          IFS=$'\t' read -r total outside <<< "$REPORT"
+          if [ "$total" -eq 0 ] || [ -n "$outside" ]; then
+            echo "Refusing: ${total} file(s) changed, outside the workflow directory: ${outside:-none}" >&2
+            exit 1
+          fi
+          echo "All ${total} changed file(s) live under .github/workflows/"
+
+      - name: Wait for every required status check
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           REPO: ${{ github.repository }}
         run: |
-          deadline=$((SECONDS + 600))
-          while true; do
-            data=$(gh api "repos/$REPO/commits/$HEAD_SHA/check-runs?per_page=100" \
-              --jq '[(.check_runs | length),
-                     ([.check_runs[] | select(.status != "completed" and .name != "Auto-approve and merge Dependabot PR")] | length),
-                     ([.check_runs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out")] | length)] | @tsv')
-            IFS=$'\t' read -r total pending failed <<< "$data"
-            if [ "$failed" -gt 0 ]; then
-              echo "Status checks failed: $failed"
-              exit 1
-            fi
-            if [ "$total" -gt 0 ] && [ "$pending" -eq 0 ]; then
-              echo "All status checks completed successfully"
-              exit 0
-            fi
-            if [ "$SECONDS" -ge "$deadline" ]; then
-              echo "Timed out waiting for status checks ($pending pending)"
-              exit 1
-            fi
-            sleep 10
-          done
+          python Scripts/await_required_checks.py \
+            --repo "$REPO" --sha "$HEAD_SHA" --branch main
 
-      - name: Auto-approve
-        if: success()
-        run: gh pr review "$PR_NUMBER" --approve --body "Auto-approved by Dependabot Auto-Merge workflow — all required status checks passed."
+      - name: Approve as the code owner
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr review "$PR_NUMBER" --repo "$REPO" --approve \
+            --body "Auto-approved by the Dependabot Auto-Merge workflow: only workflow files changed and every required status check passed."
 
       - name: Enable auto-merge (squash)
-        if: success()
-        run: |-
-          gh pr merge "$PR_NUMBER" --auto --squash --delete-branch "Merge commit message: chore(deps): $PR_TITLE"
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash --delete-branch
 
   noop:
     name: Skip (non-Dependabot PR)
