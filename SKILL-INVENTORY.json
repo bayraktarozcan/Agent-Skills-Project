@@ -1,19 +1,20 @@
 {
-  "generated": "2026-12-12T23:29:08+00:00",
+  "generated": "2026-12-14T20:49:01+00:00",
   "repos": {
     "GitGuardian/agent-skills": {
-      "commit": "091592875d871a8209b01afb5301d01f2186b4b3",
+      "commit": "d285c8e47b9e17d05d103f84f559eee4d141556f",
       "skills": [
         "check-hmsl",
         "create-honeytokens",
         "install-hooks",
+        "manage-honeytokens",
         "scan-machine",
         "scan-secrets",
         "triage-incidents"
       ]
     },
     "NVIDIA/skills": {
-      "commit": "77df7e6e2c3d0183984e589eec71739a415a0f66",
+      "commit": "17cf38afce618a15d2210b89419ca3723cbfa1c7",
       "skills": [
         "accelerated-computing-cudf",
         "accelerated-computing-cugraph",
@@ -174,6 +175,7 @@
         "edge-llm-convert-model",
         "edge-llm-install",
         "edge-llm-serve",
+        "enable-monai-mlflow-tracking",
         "ethos-explore",
         "ethos-orchestrate",
         "ethos-write",
@@ -195,6 +197,7 @@
         "genmol-nim",
         "genomics-workflow-acceleration",
         "holoscan-app-debug-build-run",
+        "holoscan-app-lifecycle",
         "holoscan-install-conda",
         "holoscan-install-container",
         "holoscan-install-debian",
@@ -554,7 +557,7 @@
       ]
     },
     "NousResearch/hermes-agent": {
-      "commit": "bebda65f463ba881ae09d5a7445a2ef803ad9cc9",
+      "commit": "9a8f5e4f4c97d445bf555fec11b80fecbc801f0b",
       "skills": [
         "1password",
         "3-statement-model",
@@ -744,7 +747,7 @@
       ]
     },
     "WordPress/agent-skills": {
-      "commit": "2410a9f553542c213f1605db8e02e70acae8e43a",
+      "commit": "e6d9f2b65f9d18c991c697423268418bf73cd498",
       "skills": [
         "blueprint",
         "wordpress-router",
@@ -800,7 +803,7 @@
       ]
     },
     "affaan-m/ECC": {
-      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
       "skills": [
         "accessibility",
         "agent-architecture-audit",
@@ -1143,7 +1146,7 @@
       ]
     },
     "agno-agi/agno": {
-      "commit": "e699dd45f12f5f54b4570b9571e353c45611db53",
+      "commit": "106219204a35f4e77fb1e6ac60fbf9e5083aa43a",
       "skills": [
         "code-review",
         "git-workflow",
@@ -1151,6 +1154,7 @@
         "intake",
         "propose-task",
         "refresh",
+        "report-finding",
         "scan-sources",
         "summary",
         "system-info"
@@ -1317,7 +1321,7 @@
       ]
     },
     "bytedance/deer-flow": {
-      "commit": "0a985246fed8c4e21f1d1b8fddf6124183b42b89",
+      "commit": "f9b8a5936662b1ae33973ca0b6519c8abc3f9b1c",
       "skills": [
         "academic-paper-review",
         "blocked-example",
@@ -1351,7 +1355,7 @@
       ]
     },
     "coreyhaines31/marketingskills": {
-      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
       "skills": [
         "ab-testing",
         "ad-creative",
@@ -1449,7 +1453,7 @@
       ]
     },
     "emilkowalski/skills": {
-      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
       "skills": [
         "animate",
         "animate-expo",
@@ -1526,7 +1530,7 @@
       ]
     },
     "firecrawl/cli": {
-      "commit": "1566b63fd27183cff8640923a61b271067f21a65",
+      "commit": "f8f8b64fcb0411110af9aeb59c70d8f642588e28",
       "skills": [
         "firecrawl",
         "firecrawl-agent",
@@ -1647,8 +1651,9 @@
       ]
     },
     "heygen-com/hyperframes": {
-      "commit": "5123a9b20d4341f1b8834804eab08a12df1fd2ac",
+      "commit": "19db8369701cc790eafd6a3656f83f98df1446cd",
       "skills": [
+        "agent-wrapped",
         "canopy-part-title",
         "captions-overlay",
         "changelog-video",
@@ -1846,7 +1851,7 @@
       ]
     },
     "kepano/obsidian-skills": {
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
       "skills": [
         "defuddle",
         "json-canvas",
@@ -1864,7 +1869,7 @@
       ]
     },
     "mattpocock/skills": {
-      "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "skills": [
         "ask-matt",
         "chief-of-staff",
@@ -1890,7 +1895,6 @@
         "retro",
         "scaffold-exercises",
         "setup-matt-pocock-skills",
-        "setup-pre-commit",
         "setup-ts-deep-modules",
         "software-factory",
         "tdd",
@@ -1909,7 +1913,7 @@
       ]
     },
     "metabase/metabase": {
-      "commit": "94ab3cde66ad79d3b88c544d2b00b8b0dc77ed8b",
+      "commit": "55038fa7fb0c7cb3e873ee42892e2640b25189dc",
       "skills": [
         "add-malli-schemas",
         "add-tracing",
@@ -1951,7 +1955,7 @@
       ]
     },
     "neondatabase/agent-skills": {
-      "commit": "974866428f5ac6b479f35e6e8f876a067ae991b9",
+      "commit": "3faff9e76a5ef018aaed8812585f89daebd266ca",
       "skills": [
         "neon",
         "neon-ai-gateway",
@@ -1985,7 +1989,7 @@
       ]
     },
     "openclaw/openclaw": {
-      "commit": "e42e5fa60e6bf2c6ee96dffe2b11731d55568101",
+      "commit": "00d4512129b4013663618f477f4f0d9419e50f46",
       "skills": [
         "1password",
         "acp-router",
@@ -2127,7 +2131,7 @@
       ]
     },
     "pbakaus/impeccable": {
-      "commit": "d5d8b7526ed8818e8715ae446ed60dc3d949c900",
+      "commit": "a328db604d6a90b52baf19e1a9258dd468e479c1",
       "skills": [
         "audit",
         "impeccable"
@@ -2173,7 +2177,7 @@
       ]
     },
     "ruvnet/ruflo": {
-      "commit": "c509778f9c44eae601d848232682de4aa850a4b1",
+      "commit": "9c032d260830b225d9c75e995d664b1a8cdfe625",
       "skills": [
         "add-model-descriptions",
         "adr-create",
@@ -2514,7 +2518,7 @@
       ]
     },
     "squirrelscan/skills": {
-      "commit": "621d6458bfe83d08d3ddedd08f6d0bdf7eb8b351",
+      "commit": "010b45fb984c20a52a3f13af0ace1c876ca65030",
       "skills": [
         "accessibility-audit",
         "agent-experience-audit",
@@ -2532,7 +2536,7 @@
       ]
     },
     "stripe/ai": {
-      "commit": "ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0",
+      "commit": "2c5e8d1399858616374230fc16ab912d628af6ca",
       "skills": [
         "connect-recommend",
         "connect-required-verification-information",
@@ -2569,7 +2573,7 @@
       ]
     },
     "wshobson/agents": {
-      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
       "skills": [
         "accessibility-compliance",
         "ai-debt-detector",
