@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T20:49:01+00:00",
+  "generated": "2026-12-14T23:40:46+00:00",
   "repos": {
     "GitGuardian/agent-skills": {
       "commit": "d285c8e47b9e17d05d103f84f559eee4d141556f",
@@ -557,7 +557,7 @@
       ]
     },
     "NousResearch/hermes-agent": {
-      "commit": "9a8f5e4f4c97d445bf555fec11b80fecbc801f0b",
+      "commit": "3466adaba8ffd0be2756ca38d433c5b2df33dfd7",
       "skills": [
         "1password",
         "3-statement-model",
@@ -1651,7 +1651,7 @@
       ]
     },
     "heygen-com/hyperframes": {
-      "commit": "19db8369701cc790eafd6a3656f83f98df1446cd",
+      "commit": "134446d363ee4c24878f6b605f47174508aef036",
       "skills": [
         "agent-wrapped",
         "canopy-part-title",
@@ -1913,7 +1913,7 @@
       ]
     },
     "metabase/metabase": {
-      "commit": "55038fa7fb0c7cb3e873ee42892e2640b25189dc",
+      "commit": "36ae5882807f349ba06cba89cdda8f1100c12a41",
       "skills": [
         "add-malli-schemas",
         "add-tracing",
@@ -1989,7 +1989,7 @@
       ]
     },
     "openclaw/openclaw": {
-      "commit": "00d4512129b4013663618f477f4f0d9419e50f46",
+      "commit": "19659429046877ec1623b58b9908fcdb15e99b02",
       "skills": [
         "1password",
         "acp-router",
@@ -2131,7 +2131,7 @@
       ]
     },
     "pbakaus/impeccable": {
-      "commit": "a328db604d6a90b52baf19e1a9258dd468e479c1",
+      "commit": "470682bc467bb60050dd31cf0014c7daa3090886",
       "skills": [
         "audit",
         "impeccable"
