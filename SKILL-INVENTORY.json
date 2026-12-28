@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T11:49:34+00:00",
+  "generated": "2026-12-28T13:04:00+00:00",
   "repos": {
     "GitGuardian/agent-skills": {
       "commit": "e318d1591721a36a9144b7826e23330e6fccd7eb",
@@ -14,7 +14,7 @@
       ]
     },
     "NVIDIA/skills": {
-      "commit": "9ff0dca919ab638204b82ecafdfb011d075d10e5",
+      "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
       "skills": [
         "accelerated-computing-cudf",
         "accelerated-computing-cugraph",
@@ -570,7 +570,7 @@
       ]
     },
     "NousResearch/hermes-agent": {
-      "commit": "db230aed6d41b1bd3e48133980a7b491474c0bee",
+      "commit": "623532aca395948cebd3daa52078aa9122d6c343",
       "skills": [
         "1password",
         "3-statement-model",
@@ -785,7 +785,7 @@
       ]
     },
     "addyosmani/agent-skills": {
-      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
       "skills": [
         "accessibility-engineering",
         "api-and-interface-design",
@@ -816,7 +816,7 @@
       ]
     },
     "affaan-m/ECC": {
-      "commit": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+      "commit": "7959e91ab49718f7e82f63915193404b93ea316a",
       "skills": [
         "accessibility",
         "agent-architecture-audit",
@@ -1160,7 +1160,7 @@
       ]
     },
     "agno-agi/agno": {
-      "commit": "2b8fadef9a9b1c37118c56b9023fd11c9d02e882",
+      "commit": "19f8f8e58d4b5c0639b9d32e2aa12a9fd6db3121",
       "skills": [
         "code-review",
         "git-workflow",
@@ -1175,7 +1175,7 @@
       ]
     },
     "anthropics/skills": {
-      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
       "skills": [
         "academy-guide",
         "algorithmic-art",
@@ -1324,7 +1324,7 @@
       ]
     },
     "browser-use/browser-use": {
-      "commit": "68dd14f0b5203a086dac0f50acee6b3322e4bd7f",
+      "commit": "fb2d8d0d31b2ad1203c291c9f304a53e833d360f",
       "skills": [
         "browser-use",
         "cloud",
@@ -1335,7 +1335,7 @@
       ]
     },
     "bytedance/deer-flow": {
-      "commit": "13896534e833fff52022f63ffd7ff44147958351",
+      "commit": "7cb7a238b90ffbc57cd4f932f3966e9e413dc7a6",
       "skills": [
         "academic-paper-review",
         "blocked-example",
@@ -1369,7 +1369,7 @@
       ]
     },
     "coreyhaines31/marketingskills": {
-      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
       "skills": [
         "ab-testing",
         "ad-creative",
@@ -1467,11 +1467,9 @@
       ]
     },
     "emilkowalski/skills": {
-      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
       "skills": [
-        "animate",
         "animate-expo",
-        "animation-performance",
         "animation-vocabulary",
         "apple-design",
         "ask-emil",
@@ -1479,17 +1477,13 @@
         "break-ui",
         "choreograph",
         "emil-design-eng",
-        "find-animation-opportunities",
         "fix-layout-shift",
         "gestures",
         "improve-animations",
-        "interrupt-ui",
         "learn-taste",
         "mobile-native",
         "pick-ui-library",
         "prototype",
-        "remove-animations",
-        "review-animations",
         "ui-research",
         "write-swift"
       ]
@@ -1525,7 +1519,7 @@
       ]
     },
     "firebase/agent-skills": {
-      "commit": "6bacac67107360520b53232f54c1cd44e373a813",
+      "commit": "0cda37b501bfe644b95e821bbf872de4f6efe820",
       "skills": [
         "extension-to-functions-codebase",
         "firebase-ai-logic-basics",
@@ -1608,7 +1602,7 @@
       ]
     },
     "getsentry/skills": {
-      "commit": "c6bfe453920f579a497019f3b03e8adbf182c32d",
+      "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
       "skills": [
         "agents-md",
         "blog-writing-guide",
@@ -1636,6 +1630,7 @@
         "secret-serialization",
         "security-model",
         "security-review",
+        "seer-pointer",
         "skill-scanner",
         "skill-writer",
         "sred-project-organizer",
@@ -1645,7 +1640,7 @@
       ]
     },
     "google-labs-code/stitch-skills": {
-      "commit": "10b1e077b1f59054af29a3bce87988741f4784e3",
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
       "skills": [
         "design-md",
         "enhance-prompt",
@@ -1666,7 +1661,7 @@
       ]
     },
     "heygen-com/hyperframes": {
-      "commit": "78a0dea70297f70025aa852c665f801e70549bf3",
+      "commit": "04ca710dd333e2767d151a506c5d306e30af835e",
       "skills": [
         "agent-wrapped",
         "canopy-part-title",
@@ -1709,7 +1704,7 @@
       ]
     },
     "inference-sh/skills": {
-      "commit": "ad7935d9a1972c81b87fa00deb27869b0524e371",
+      "commit": "1cab7edf0c80983dd283d92400c15b892866cc87",
       "skills": [
         "academic-research",
         "affirmations",
@@ -1839,7 +1834,7 @@
       ]
     },
     "juliusbrussee/caveman": {
-      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "commit": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
       "skills": [
         "cavecrew",
         "caveman",
@@ -1878,7 +1873,7 @@
       ]
     },
     "leonxlnx/taste-skill": {
-      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "commit": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
       "skills": [
         "design-taste-frontend",
         "taste-brand-mark",
@@ -1900,7 +1895,7 @@
       ]
     },
     "mattpocock/skills": {
-      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "commit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
       "skills": [
         "ask-matt",
         "claude-handoff",
@@ -1944,7 +1939,7 @@
       ]
     },
     "metabase/metabase": {
-      "commit": "5dc5330fa1d390e69c6c4de2e4f5373bed2128b9",
+      "commit": "e13e099d00ca26827c9fa23216ed288bc0d3078e",
       "skills": [
         "add-malli-schemas",
         "add-tracing",
@@ -1989,7 +1984,7 @@
       ]
     },
     "neondatabase/agent-skills": {
-      "commit": "49da82f58bd3e9d5dd843129597d34393cb7a0c8",
+      "commit": "7fe7e4b6a1f8782c4c7f479f26c61bba45707fbb",
       "skills": [
         "neon",
         "neon-ai-gateway",
@@ -2023,7 +2018,7 @@
       ]
     },
     "openclaw/openclaw": {
-      "commit": "15f54dde38170518192516034695ea2be3e55af6",
+      "commit": "d556985af7cb633cebbe1f3799f60f09dddc4873",
       "skills": [
         "1password",
         "acp-router",
@@ -2145,7 +2140,7 @@
       ]
     },
     "pbakaus/impeccable": {
-      "commit": "509ebf43a9540fce3ce67f904ce05768db76649d",
+      "commit": "4216d6b1d942f86182a098b63badabaff4019138",
       "skills": [
         "audit",
         "impeccable"
@@ -2191,7 +2186,7 @@
       ]
     },
     "ruvnet/ruflo": {
-      "commit": "9c032d260830b225d9c75e995d664b1a8cdfe625",
+      "commit": "497369ce8b090225285708bc6aaa2e2f89926465",
       "skills": [
         "add-model-descriptions",
         "adr-create",
@@ -2519,7 +2514,7 @@
       ]
     },
     "shadcn-ui/ui": {
-      "commit": "b37b8de86abf8da35698ac8a0249118959330ed6",
+      "commit": "42c55c5e1be513ae0229df1a328816b6bd116e62",
       "skills": [
         "migrate-radix-to-base",
         "shadcn"
@@ -2550,7 +2545,7 @@
       ]
     },
     "stripe/ai": {
-      "commit": "8d96446740143586ef7f4d88e65873669764ab8b",
+      "commit": "335fe82ee80360ef58431ed621446dcc5ecad105",
       "skills": [
         "connect-recommend",
         "connect-required-verification-information",
@@ -2587,7 +2582,7 @@
       ]
     },
     "wshobson/agents": {
-      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
       "skills": [
         "accessibility-compliance",
         "ai-debt-detector",
@@ -2609,7 +2604,6 @@
         "billing-automation",
         "binary-analysis-patterns",
         "block-no-verify-hook",
-        "brand-landingpage",
         "changelog-automation",
         "checkpoint-promotion",
         "code-review-excellence",
@@ -2640,6 +2634,7 @@
         "fastapi-templates",
         "file-conversion",
         "finetuning-method-selection",
+        "forecast-audit",
         "gdpr-data-handling",
         "git-advanced-workflows",
         "github-actions-templates",
